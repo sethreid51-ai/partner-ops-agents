@@ -103,6 +103,8 @@ flowchart LR
 
 More diagrams and the reasoning behind each choice: [docs/architecture.md](docs/architecture.md).
 
+**Running this at a real bank:** what's already production-shaped, what a bank would add (AI governance, data handling, security, audit storage, legal and compliance ownership) and a phased rollout: [docs/production-readiness.md](docs/production-readiness.md).
+
 **Guardrails that matter in a regulated setting**
 
 - **The model can't invent findings.** Every check registers what it saw in an evidence ledger. The record writer rejects any evidence id that doesn't exist or belongs to another partner.
