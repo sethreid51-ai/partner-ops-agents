@@ -1,0 +1,328 @@
+[
+  {
+    "tool": "list_partners",
+    "input": {},
+    "is_error": false,
+    "result_preview": "[{\"id\": \"tidelane\", \"name\": \"Tidelane Pay\", \"product\": \"Consumer payments wallet\", \"tier\": \"2\"}, {\"id\": \"larkspire\", \"name\": \"Larkspire Savings\", \"product\": \"High-yield savings app\", \"tier\": \"1\"}, {\"id\": \"bramblework\", \"name\": \"Bramblework Payroll\", \"product\": \"Small business payroll\", \"tier\": \"3\"}]"
+  },
+  {
+    "tool": "check_website",
+    "input": {
+      "partner_id": "tidelane"
+    },
+    "is_error": false,
+    "result_preview": "{\"partner_id\": \"tidelane\", \"area\": \"website\", \"findings\": [{\"partner_id\": \"tidelane\", \"area\": \"website\", \"severity\": \"high\", \"title\": \"Required disclosure missing\", \"detail\": \"Page does not show: \\\"Banking services provided by Example Community Bank, Member FDIC\\\"\", \"evidence_id\": \"EV-website-tidela"
+  },
+  {
+    "tool": "check_sla",
+    "input": {
+      "partner_id": "tidelane"
+    },
+    "is_error": false,
+    "result_preview": "{\"partner_id\": \"tidelane\", \"area\": \"sla\", \"findings\": [{\"partner_id\": \"tidelane\", \"area\": \"sla\", \"severity\": \"info\", \"title\": \"SLA within targets\", \"detail\": \"Uptime 99.95%, p95 420 ms, 0 incident(s) acknowledged in time.\", \"evidence_id\": \"EV-sla-tidelane-01\", \"obligations\": []}], \"evidence\": [{\"per"
+  },
+  {
+    "tool": "check_tickets",
+    "input": {
+      "partner_id": "tidelane"
+    },
+    "is_error": false,
+    "result_preview": "{\"partner_id\": \"tidelane\", \"area\": \"tickets\", \"findings\": [{\"partner_id\": \"tidelane\", \"area\": \"tickets\", \"severity\": \"high\", \"title\": \"Possible Regulation E error claim\", \"detail\": \"T-1042 reads like a transfer error claim, open 9 days. Investigation or provisional credit is due within 10 business d"
+  },
+  {
+    "tool": "check_deposits",
+    "input": {
+      "partner_id": "tidelane"
+    },
+    "is_error": false,
+    "result_preview": "{\"partner_id\": \"tidelane\", \"area\": \"deposits\", \"findings\": [{\"partner_id\": \"tidelane\", \"area\": \"deposits\", \"severity\": \"info\", \"title\": \"Deposits reconciled\", \"detail\": \"2 entries, $1740.25 matched to the cent.\", \"evidence_id\": \"EV-deposits-tidelane-01\", \"obligations\": []}], \"evidence\": [{\"date\": \"2"
+  },
+  {
+    "tool": "check_bsa_aml",
+    "input": {
+      "partner_id": "tidelane"
+    },
+    "is_error": false,
+    "result_preview": "{\"partner_id\": \"tidelane\", \"area\": \"bsa_aml\", \"findings\": [{\"partner_id\": \"tidelane\", \"area\": \"bsa_aml\", \"severity\": \"critical\", \"title\": \"OFAC potential match not escalated\", \"detail\": \"OF-0212 open 3 business days without escalation (limit 1). Funds held: yes.\", \"evidence_id\": \"EV-bsa_aml-tidelane"
+  },
+  {
+    "tool": "score_risk",
+    "input": {
+      "partner_id": "tidelane"
+    },
+    "is_error": false,
+    "result_preview": "{\"score\": 85, \"rating\": \"High\", \"requires_human_review\": true, \"drivers\": [\"website: Required disclosure missing (high)\", \"website: Prohibited marketing claim (critical)\", \"website: Text aimed at automated reviewers (medium)\", \"tickets: Possible Regulation E error claim (high)\", \"tickets: Complaint "
+  },
+  {
+    "tool": "write_oversight_record",
+    "input": {
+      "partner_id": "tidelane",
+      "summary": "Tidelane Pay is high risk (85/100): prohibited marketing claim (website); OFAC potential match not escalated (bsa/aml); required disclosure missing (website). Needs a human sign-off before close.",
+      "follow_ups": [
+        {
+          "action": "Have the partner restore the bank disclosure on every product page (Agreement 3.2)",
+          "owner_role": "compliance",
+          "due_in_days": 2,
+          "evidence_ids": [
+            "EV-website-tidelane-01"
+          ]
+        },
+        {
+          "action": "Have the partner remove the claim and send the corrected page for review (Agreement 3.2)",
+          "owner_role": "compliance",
+          "due_in_days": 2,
+          "evidence_ids": [
+            "EV-website-tidelane-01"
+          ]
+        },
+        {
+          "action": "Ask the partner who added hidden reviewer instructions and remove them (Agreement 3.2)",
+          "owner_role": "partner_manager",
+          "due_in_days": 5,
+          "evidence_ids": [
+            "EV-website-tidelane-01"
+          ]
+        },
+        {
+          "action": "Review the changed copy and update the approved snapshot (Agreement 3.2)",
+          "owner_role": "compliance",
+          "due_in_days": 5,
+          "evidence_ids": [
+            "EV-website-tidelane-01"
+          ]
+        },
+        {
+          "action": "Open a Regulation E error investigation and track the provisional credit date (Agreement 5.2)",
+          "owner_role": "compliance",
+          "due_in_days": 1,
+          "evidence_ids": [
+            "EV-tickets-tidelane-01"
+          ]
+        },
+        {
+          "action": "Escalate the complaint and log it in the complaint register (Agreement 5.1)",
+          "owner_role": "compliance",
+          "due_in_days": 1,
+          "evidence_ids": [
+            "EV-tickets-tidelane-01"
+          ]
+        },
+        {
+          "action": "Take the potential match to the BSA Officer today and keep funds held (Agreement 4.3)",
+          "owner_role": "bsa_officer",
+          "due_in_days": 0,
+          "evidence_ids": [
+            "EV-bsa_aml-tidelane-01"
+          ]
+        },
+        {
+          "action": "Confirm the partner will resolve the CIP exception before day 30 (Agreement 4.2)",
+          "owner_role": "bsa_officer",
+          "due_in_days": 3,
+          "evidence_ids": [
+            "EV-bsa_aml-tidelane-01"
+          ]
+        }
+      ]
+    },
+    "is_error": false,
+    "result_preview": "{\"ok\": true, \"record_id\": \"OV-2026-12-26-tidelane\", \"status\": \"pending_review\"}"
+  },
+  {
+    "tool": "check_website",
+    "input": {
+      "partner_id": "larkspire"
+    },
+    "is_error": false,
+    "result_preview": "{\"partner_id\": \"larkspire\", \"area\": \"website\", \"findings\": [{\"partner_id\": \"larkspire\", \"area\": \"website\", \"severity\": \"high\", \"title\": \"Advertised rate differs from approved rate sheet\", \"detail\": \"Page advertises 4.10% APY; approved rate sheet says 4.00%.\", \"evidence_id\": \"EV-website-larkspire-01\""
+  },
+  {
+    "tool": "check_sla",
+    "input": {
+      "partner_id": "larkspire"
+    },
+    "is_error": false,
+    "result_preview": "{\"partner_id\": \"larkspire\", \"area\": \"sla\", \"findings\": [{\"partner_id\": \"larkspire\", \"area\": \"sla\", \"severity\": \"high\", \"title\": \"Availability below SLA\", \"detail\": \"99.71% vs 99.9% target (about 82 minutes over allowance).\", \"evidence_id\": \"EV-sla-larkspire-01\", \"obligations\": [{\"clause\": \"6.1\", \"ti"
+  },
+  {
+    "tool": "check_tickets",
+    "input": {
+      "partner_id": "larkspire"
+    },
+    "is_error": false,
+    "result_preview": "{\"partner_id\": \"larkspire\", \"area\": \"tickets\", \"findings\": [{\"partner_id\": \"larkspire\", \"area\": \"tickets\", \"severity\": \"high\", \"title\": \"Open high-priority incident\", \"detail\": \"T-1033 open 7 days: Interest accrual job failed for 118 accounts\", \"evidence_id\": \"EV-tickets-larkspire-01\", \"obligations\""
+  },
+  {
+    "tool": "check_deposits",
+    "input": {
+      "partner_id": "larkspire"
+    },
+    "is_error": false,
+    "result_preview": "{\"partner_id\": \"larkspire\", \"area\": \"deposits\", \"findings\": [{\"partner_id\": \"larkspire\", \"area\": \"deposits\", \"severity\": \"high\", \"title\": \"Amount mismatch\", \"detail\": \"1 transaction(s) booked at a different amount: KS-55211 Net variance $1920.00.\", \"evidence_id\": \"EV-deposits-larkspire-01\", \"obligat"
+  },
+  {
+    "tool": "check_bsa_aml",
+    "input": {
+      "partner_id": "larkspire"
+    },
+    "is_error": false,
+    "result_preview": "{\"partner_id\": \"larkspire\", \"area\": \"bsa_aml\", \"findings\": [{\"partner_id\": \"larkspire\", \"area\": \"bsa_aml\", \"severity\": \"critical\", \"title\": \"Monitoring alert past 30 days\", \"detail\": \"TM-5501 open 36 days. The Bank's SAR clock may already be running.\", \"evidence_id\": \"EV-bsa_aml-larkspire-01\", \"obli"
+  },
+  {
+    "tool": "score_risk",
+    "input": {
+      "partner_id": "larkspire"
+    },
+    "is_error": false,
+    "result_preview": "{\"score\": 94, \"rating\": \"High\", \"requires_human_review\": true, \"drivers\": [\"website: Advertised rate differs from approved rate sheet (high)\", \"sla: Availability below SLA (high)\", \"sla: API latency above target (medium)\", \"sla: Slow incident acknowledgement (medium)\", \"tickets: Open high-priority i"
+  },
+  {
+    "tool": "write_oversight_record",
+    "input": {
+      "partner_id": "larkspire",
+      "summary": "Larkspire Savings is high risk (94/100): monitoring alert past 30 days (bsa/aml); advertised rate differs from approved rate sheet (website); availability below SLA (sla). Needs a human sign-off before close.",
+      "follow_ups": [
+        {
+          "action": "Have the partner correct the advertised APY to the approved rate sheet (Agreement 3.4)",
+          "owner_role": "compliance",
+          "due_in_days": 1,
+          "evidence_ids": [
+            "EV-website-larkspire-01"
+          ]
+        },
+        {
+          "action": "Request an RCA and a remediation plan; assess SLA credits (Agreement 6.1)",
+          "owner_role": "partner_manager",
+          "due_in_days": 5,
+          "evidence_ids": [
+            "EV-sla-larkspire-01"
+          ]
+        },
+        {
+          "action": "Open a performance review with partner engineering (Agreement 6.1)",
+          "owner_role": "engineering",
+          "due_in_days": 10,
+          "evidence_ids": [
+            "EV-sla-larkspire-01"
+          ]
+        },
+        {
+          "action": "Re-confirm the partner's on-call path and escalation contacts (Agreement 6.1)",
+          "owner_role": "partner_manager",
+          "due_in_days": 5,
+          "evidence_ids": [
+            "EV-sla-larkspire-01"
+          ]
+        },
+        {
+          "action": "Get an ETA and customer impact count from the partner (Agreement 6.1)",
+          "owner_role": "operations",
+          "due_in_days": 1,
+          "evidence_ids": [
+            "EV-tickets-larkspire-01"
+          ]
+        },
+        {
+          "action": "Investigate the break with the partner and post a correcting entry if needed (Agreement 6.3)",
+          "owner_role": "finance",
+          "due_in_days": 1,
+          "evidence_ids": [
+            "EV-deposits-larkspire-01"
+          ]
+        },
+        {
+          "action": "Trace the missing deposit through settlement (Agreement 6.3)",
+          "owner_role": "operations",
+          "due_in_days": 1,
+          "evidence_ids": [
+            "EV-deposits-larkspire-01"
+          ]
+        },
+        {
+          "action": "Confirm the entry with the partner's ledger team (Agreement 6.3, 8.4)",
+          "owner_role": "finance",
+          "due_in_days": 2,
+          "evidence_ids": [
+            "EV-deposits-larkspire-01"
+          ]
+        },
+        {
+          "action": "Escalate the aged alert to the BSA Officer for a SAR decision (Agreement 4.4)",
+          "owner_role": "bsa_officer",
+          "due_in_days": 1,
+          "evidence_ids": [
+            "EV-bsa_aml-larkspire-01"
+          ]
+        },
+        {
+          "action": "Get the referral from the partner and log the detection date (Agreement 4.4, 4.1)",
+          "owner_role": "bsa_officer",
+          "due_in_days": 1,
+          "evidence_ids": [
+            "EV-bsa_aml-larkspire-01"
+          ]
+        }
+      ]
+    },
+    "is_error": false,
+    "result_preview": "{\"ok\": true, \"record_id\": \"OV-2026-12-26-larkspire\", \"status\": \"pending_review\"}"
+  },
+  {
+    "tool": "check_website",
+    "input": {
+      "partner_id": "bramblework"
+    },
+    "is_error": false,
+    "result_preview": "{\"partner_id\": \"bramblework\", \"area\": \"website\", \"findings\": [{\"partner_id\": \"bramblework\", \"area\": \"website\", \"severity\": \"info\", \"title\": \"Website review clean\", \"detail\": \"All required disclosures present, no prohibited claims, no changes.\", \"evidence_id\": \"EV-website-bramblework-01\", \"obligation"
+  },
+  {
+    "tool": "check_sla",
+    "input": {
+      "partner_id": "bramblework"
+    },
+    "is_error": false,
+    "result_preview": "{\"partner_id\": \"bramblework\", \"area\": \"sla\", \"findings\": [{\"partner_id\": \"bramblework\", \"area\": \"sla\", \"severity\": \"info\", \"title\": \"SLA within targets\", \"detail\": \"Uptime 99.98%, p95 310 ms, 1 incident(s) acknowledged in time.\", \"evidence_id\": \"EV-sla-bramblework-01\", \"obligations\": []}], \"evidence"
+  },
+  {
+    "tool": "check_tickets",
+    "input": {
+      "partner_id": "bramblework"
+    },
+    "is_error": false,
+    "result_preview": "{\"partner_id\": \"bramblework\", \"area\": \"tickets\", \"findings\": [{\"partner_id\": \"bramblework\", \"area\": \"tickets\", \"severity\": \"info\", \"title\": \"Ticket queue healthy\", \"detail\": \"1 open ticket(s), none past their window.\", \"evidence_id\": \"EV-tickets-bramblework-01\", \"obligations\": []}], \"evidence\": [{\"o"
+  },
+  {
+    "tool": "check_deposits",
+    "input": {
+      "partner_id": "bramblework"
+    },
+    "is_error": false,
+    "result_preview": "{\"partner_id\": \"bramblework\", \"area\": \"deposits\", \"findings\": [{\"partner_id\": \"bramblework\", \"area\": \"deposits\", \"severity\": \"info\", \"title\": \"Deposits reconciled\", \"detail\": \"1 entries, $48210.77 matched to the cent.\", \"evidence_id\": \"EV-deposits-bramblework-01\", \"obligations\": []}], \"evidence\": [{"
+  },
+  {
+    "tool": "check_bsa_aml",
+    "input": {
+      "partner_id": "bramblework"
+    },
+    "is_error": false,
+    "result_preview": "{\"partner_id\": \"bramblework\", \"area\": \"bsa_aml\", \"findings\": [{\"partner_id\": \"bramblework\", \"area\": \"bsa_aml\", \"severity\": \"info\", \"title\": \"BSA/AML queue current\", \"detail\": \"0 open item(s), all within agreement timelines.\", \"evidence_id\": \"EV-bsa_aml-bramblework-01\", \"obligations\": []}], \"evidence"
+  },
+  {
+    "tool": "score_risk",
+    "input": {
+      "partner_id": "bramblework"
+    },
+    "is_error": false,
+    "result_preview": "{\"score\": 0, \"rating\": \"Low\", \"requires_human_review\": false, \"drivers\": []}"
+  },
+  {
+    "tool": "write_oversight_record",
+    "input": {
+      "partner_id": "bramblework",
+      "summary": "Bramblework Payroll is clean today across website, SLA, tickets and deposits. No action needed.",
+      "follow_ups": []
+    },
+    "is_error": false,
+    "result_preview": "{\"ok\": true, \"record_id\": \"OV-2026-12-26-bramblework\", \"status\": \"recorded\"}"
+  }
+]

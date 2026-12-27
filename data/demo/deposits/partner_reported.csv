@@ -1,0 +1,8 @@
+partner_id,date,txn_id,account_ref,amount_usd
+tidelane,2026-12-26,TD-88101,A-1001,1500.00
+tidelane,2026-12-26,TD-88102,A-1002,240.25
+larkspire,2026-12-26,KS-55210,A-2001,10000.00
+larkspire,2026-12-26,KS-55211,A-2002,2500.00
+larkspire,2026-12-26,KS-55212,A-2003,725.50
+larkspire,2026-12-26,KS-55213,A-2004,980.00
+bramblework,2026-12-26,BW-33001,A-3001,48210.77

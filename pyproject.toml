@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "partnerops"
+version = "0.1.0"
+description = "Daily oversight, systems health, knowledge harvesting and implementation sites for an embedded banking partner program, built on Claude."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Seth Reid"}]
+keywords = ["claude", "agents", "embedded-banking", "baas", "third-party-risk", "bsa-aml", "compliance"]
+requires-python = ">=3.11"
+dependencies = ["anthropic>=2.20", "pyyaml>=6"]
+
+[project.urls]
+Repository = "https://github.com/sethreid51-ai/partner-ops-agents"
+
+[project.optional-dependencies]
+databricks = ["databricks-sql-connector>=3"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+partnerops = "partnerops.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S"]
+ignore = ["S101", "S310", "S608", "E501", "E731"]

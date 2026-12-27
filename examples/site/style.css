@@ -1,0 +1,19 @@
+:root{--ink:#14213d;--muted:#5c6b7a;--line:#e3e8ef;--bg:#f7f9fc;--card:#fff;--accent:#0f766e;--accent-soft:#e6f4f1;
+--get:#1d4ed8;--post:#15803d;--warn:#b45309}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--ink);color:#fff}header .wrap{display:flex;align-items:center;gap:24px;padding:14px 24px}
+header .brand{font-weight:700;letter-spacing:.2px}header nav a{color:#cdd6e3;text-decoration:none;margin-right:16px;font-size:14px}
+header nav a.on,header nav a:hover{color:#fff}.wrap{max-width:1080px;margin:0 auto;padding:28px 24px}
+h1{font-size:28px;margin:0 0 6px}h2{font-size:20px;margin:32px 0 12px}h3{font-size:16px;margin:20px 0 8px}
+.lede{color:var(--muted);max-width:720px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}.card h3{margin-top:0}
+.pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin:2px 4px 2px 0}
+.m{font:600 12px ui-monospace,Menlo,monospace;padding:2px 8px;border-radius:6px;color:#fff;margin-right:8px}.m.get{background:var(--get)}.m.post{background:var(--post)}
+code,.mono{font-family:ui-monospace,Menlo,monospace;font-size:13px}table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eef2f7;font-size:13px}
+.ep{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.check li{list-style:none;margin:6px 0}.check li:before{content:"☐ ";color:var(--accent)}.check li.done:before{content:"☑ "}
+input[type=search]{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px;margin:8px 0 16px}
+.faq{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}.faq h3{margin:0 0 6px}
+.note{border-left:4px solid var(--warn);background:#fff7ed;padding:10px 14px;border-radius:6px}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:40px}

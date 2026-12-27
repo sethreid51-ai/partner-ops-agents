@@ -1,0 +1,4 @@
+partner_id,period,uptime_pct,api_p95_ms,sev1_sev2_incidents,max_incident_ack_minutes
+tidelane,2026-12,99.95,420,0,0
+larkspire,2026-12,99.71,1130,2,55
+bramblework,2026-12,99.98,310,1,12

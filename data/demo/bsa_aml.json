@@ -1,0 +1,51 @@
+{
+ "as_of": "2026-12-26",
+ "note": "Fictional alert queue. Contains no customer data.",
+ "alerts": [
+  {
+   "id": "TM-5501",
+   "partner_id": "larkspire",
+   "type": "transaction_monitoring",
+   "rule": "Rapid movement of funds",
+   "detected": "2026-11-20",
+   "status": "open",
+   "referred_to_bank": false
+  },
+  {
+   "id": "TM-5530",
+   "partner_id": "larkspire",
+   "type": "transaction_monitoring",
+   "rule": "Structuring under reporting threshold",
+   "detected": "2026-12-18",
+   "status": "open",
+   "referred_to_bank": false
+  },
+  {
+   "id": "OF-0212",
+   "partner_id": "tidelane",
+   "type": "ofac",
+   "rule": "Potential name match",
+   "detected": "2026-12-22",
+   "status": "open",
+   "funds_held": true,
+   "escalated_to_bank": false
+  },
+  {
+   "id": "CIP-0880",
+   "partner_id": "tidelane",
+   "type": "cip_exception",
+   "rule": "Address could not be verified",
+   "detected": "2026-12-01",
+   "status": "open"
+  },
+  {
+   "id": "TM-5512",
+   "partner_id": "bramblework",
+   "type": "transaction_monitoring",
+   "rule": "Payroll spike",
+   "detected": "2026-12-15",
+   "status": "closed",
+   "referred_to_bank": false
+  }
+ ]
+}

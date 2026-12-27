@@ -1,0 +1,129 @@
+# Fictional program agreements between Example Community Bank and its fintech partners.
+# Clause wording is written for this demo. Regulatory references are real rules, cited for
+# illustration only. Nothing here is legal advice.
+template:
+  name: Embedded Banking Program Agreement
+  sections:
+    - id: "3.2"
+      group: compliance
+      title: Marketing review and approval
+      text: Partner submits all customer-facing materials that mention the Bank, deposit accounts or deposit insurance for Bank approval before use, and keeps the Bank's required disclosures on every such page.
+      regs: [fdic_328, udaap]
+    - id: "3.4"
+      group: compliance
+      title: Rates and fees
+      text: Partner advertises only the rates and fees on the Bank-approved rate sheet then in effect.
+      regs: [reg_dd]
+    - id: "4.1"
+      group: bsa_aml
+      title: BSA/AML program and BSA officer
+      text: The Bank's BSA/AML program governs the program. Partner performs the delegated functions in Schedule B under Bank oversight. All suspicious activity decisions rest with the Bank's BSA Officer.
+      regs: [bsa_program]
+    - id: "4.2"
+      group: bsa_aml
+      title: Customer identification and due diligence
+      text: Every account holder is verified under the Bank's CIP before an account opens. Exceptions are resolved or the account is closed within 30 days.
+      regs: [cip, cdd]
+    - id: "4.3"
+      group: bsa_aml
+      title: Sanctions screening
+      text: Customers and counterparties are screened against OFAC lists at onboarding and on list updates. Potential matches are escalated to the Bank within 1 business day and funds are held until cleared.
+      regs: [ofac]
+    - id: "4.4"
+      group: bsa_aml
+      title: Transaction monitoring and referrals
+      text: Monitoring alerts are dispositioned within 30 days. Unusual activity is referred to the Bank's BSA Officer within 5 business days of detection so the Bank can meet its SAR filing deadline.
+      regs: [sar]
+    - id: "4.5"
+      group: bsa_aml
+      title: SAR confidentiality
+      text: Partner never discloses whether a SAR was or may be filed, including in partner-facing materials and support replies.
+      regs: [sar_confidentiality]
+    - id: "5.1"
+      group: compliance
+      title: Complaint management
+      text: Partner logs every complaint, acknowledges within 1 business day, resolves or escalates within 3 business days, and shares the complaint log with the Bank monthly.
+      regs: [udaap]
+    - id: "5.2"
+      group: compliance
+      title: Electronic fund transfer errors
+      text: Error claims about electronic transfers follow Regulation E timelines, including investigation within 10 business days or provisional credit.
+      regs: [reg_e]
+    - id: "6.1"
+      group: operations
+      title: Service levels
+      text: Partner maintains 99.9% monthly availability, p95 API latency under 800 ms and acknowledges Sev1 and Sev2 incidents within 30 minutes. Misses trigger a root cause analysis within 5 business days.
+      regs: [tprm]
+    - id: "6.3"
+      group: operations
+      title: Daily reconciliation
+      text: Partner reports all deposit activity daily by 5:00pm Eastern. Breaks are investigated with the Bank before the next business day's close.
+      regs: [tprm, recordkeeping]
+    - id: "8.1"
+      group: legal
+      title: Audit and examination rights
+      text: The Bank and its regulators may examine Partner's books, records, systems and facilities related to the program.
+      regs: [tprm]
+    - id: "8.4"
+      group: legal
+      title: Recordkeeping
+      text: Partner retains program records, including CIP and transaction records, for at least 5 years.
+      regs: [recordkeeping]
+    - id: "11.2"
+      group: legal
+      title: Termination for cause
+      text: The Bank may suspend or terminate the program for an uncured material breach, including repeated compliance failures or regulatory direction.
+      regs: [tprm]
+
+regulations:
+  fdic_328: {name: "12 CFR Part 328", topic: "FDIC official signs, advertising and misrepresentation of insured status"}
+  udaap: {name: "Dodd-Frank Act sections 1031 and 1036 (12 U.S.C. 5531, 5536)", topic: "Unfair, deceptive or abusive acts or practices"}
+  reg_dd: {name: "Regulation DD (12 CFR Part 1030)", topic: "Truth in Savings: rate and APY advertising"}
+  reg_e: {name: "Regulation E (12 CFR Part 1005)", topic: "Electronic fund transfers and error resolution"}
+  bsa_program: {name: "Bank Secrecy Act (31 U.S.C. 5311 et seq.)", topic: "BSA/AML compliance program"}
+  cip: {name: "31 CFR 1020.220", topic: "Customer identification program"}
+  cdd: {name: "31 CFR 1010.230", topic: "Beneficial ownership of legal entity customers (CDD rule)"}
+  ofac: {name: "31 CFR Chapter V", topic: "OFAC sanctions regulations"}
+  sar: {name: "31 CFR 1020.320", topic: "Suspicious activity reports, filed within 30 days of initial detection"}
+  sar_confidentiality: {name: "31 CFR 1020.320(e)", topic: "SAR confidentiality"}
+  recordkeeping: {name: "31 CFR 1010.430", topic: "BSA record retention, 5 years"}
+  tprm: {name: "Interagency Guidance on Third-Party Relationships: Risk Management (2023)", topic: "Third-party oversight"}
+
+partners:
+  tidelane:
+    agreement_id: PA-2024-017
+    effective: "2024-03-01"
+    term_ends: "2027-02-28"
+    last_annual_review: "2025-12-10"
+    schedule_b:   # who performs each delegated function
+      cip: partner
+      ofac_screening: partner
+      transaction_monitoring: bank
+      complaints_first_line: partner
+      marketing_review: bank
+    approved_apy: null
+  larkspire:
+    agreement_id: PA-2023-009
+    effective: "2023-06-15"
+    term_ends: "2026-06-14"
+    renewed_through: "2028-06-14"
+    last_annual_review: "2026-06-02"
+    schedule_b:
+      cip: partner
+      ofac_screening: bank
+      transaction_monitoring: partner
+      complaints_first_line: partner
+      marketing_review: bank
+    approved_apy: 4.00
+  bramblework:
+    agreement_id: PA-2025-004
+    effective: "2025-04-01"
+    term_ends: "2028-03-31"
+    last_annual_review: "2026-03-20"
+    schedule_b:
+      cip: bank
+      ofac_screening: bank
+      transaction_monitoring: bank
+      complaints_first_line: partner
+      marketing_review: bank
+    approved_apy: null

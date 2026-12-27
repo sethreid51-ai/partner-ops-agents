@@ -1,0 +1,103 @@
+{
+  "record_id": "OV-2026-12-26-bramblework",
+  "partner_id": "bramblework",
+  "partner_name": "Bramblework Payroll",
+  "partner_tier": "3",
+  "run_date": "2026-12-26",
+  "risk": {
+    "score": 0,
+    "rating": "Low",
+    "requires_human_review": false,
+    "drivers": []
+  },
+  "status": "recorded",
+  "supersedes": null,
+  "summary": "Bramblework Payroll is clean today across website, SLA, tickets and deposits. No action needed.",
+  "findings": [
+    {
+      "partner_id": "bramblework",
+      "area": "website",
+      "severity": "info",
+      "title": "Website review clean",
+      "detail": "All required disclosures present, no prohibited claims, no changes.",
+      "evidence_id": "EV-website-bramblework-01",
+      "obligations": []
+    },
+    {
+      "partner_id": "bramblework",
+      "area": "sla",
+      "severity": "info",
+      "title": "SLA within targets",
+      "detail": "Uptime 99.98%, p95 310 ms, 1 incident(s) acknowledged in time.",
+      "evidence_id": "EV-sla-bramblework-01",
+      "obligations": []
+    },
+    {
+      "partner_id": "bramblework",
+      "area": "tickets",
+      "severity": "info",
+      "title": "Ticket queue healthy",
+      "detail": "1 open ticket(s), none past their window.",
+      "evidence_id": "EV-tickets-bramblework-01",
+      "obligations": []
+    },
+    {
+      "partner_id": "bramblework",
+      "area": "deposits",
+      "severity": "info",
+      "title": "Deposits reconciled",
+      "detail": "1 entries, $48210.77 matched to the cent.",
+      "evidence_id": "EV-deposits-bramblework-01",
+      "obligations": []
+    },
+    {
+      "partner_id": "bramblework",
+      "area": "bsa_aml",
+      "severity": "info",
+      "title": "BSA/AML queue current",
+      "detail": "0 open item(s), all within agreement timelines.",
+      "evidence_id": "EV-bsa_aml-bramblework-01",
+      "obligations": []
+    }
+  ],
+  "follow_ups": [],
+  "evidence": [
+    {
+      "id": "EV-website-bramblework-01",
+      "source": "website",
+      "summary": "Reviewed https://bramblework.example",
+      "digest": "d6f3ae348cbb"
+    },
+    {
+      "id": "EV-sla-bramblework-01",
+      "source": "sla",
+      "summary": "SLA metrics for 2026-12",
+      "digest": "e6196a910d51"
+    },
+    {
+      "id": "EV-tickets-bramblework-01",
+      "source": "tickets",
+      "summary": "1 open ticket(s)",
+      "digest": "34dc47bed4e7"
+    },
+    {
+      "id": "EV-deposits-bramblework-01",
+      "source": "deposits",
+      "summary": "Reconciled 1 partner vs 1 bank entries",
+      "digest": "ef1d644318d5"
+    },
+    {
+      "id": "EV-bsa_aml-bramblework-01",
+      "source": "bsa_aml",
+      "summary": "0 open BSA/AML item(s)",
+      "digest": "07f9a026e8ff"
+    }
+  ],
+  "written_by": "scripted planner (offline demo)",
+  "agreement": {
+    "agreement_id": "PA-2025-004",
+    "term_ends": "2028-03-31",
+    "renewed_through": null
+  },
+  "hash": "06edb1c1acafbf69589752aab8eea907d059f20ee25f425d140cadbf42afeed5"
+}

@@ -1,0 +1,192 @@
+# Quillbrook Core API is a fictional spec written for this demo. It sketches the kind of
+# orchestration layer a sponsor bank puts in front of its banking core for fintech partners.
+openapi: 3.1.0
+info:
+  title: Quillbrook Core API
+  version: 2.3.0
+  summary: Embedded banking orchestration API (fictional)
+  description: >
+    Quillbrook sits between fintech partners and the bank's core ledger. It orchestrates
+    account opening, KYC, money movement and event delivery, and normalizes core responses.
+servers:
+  - url: https://sandbox.quillbrook.example/v2
+    description: Sandbox
+  - url: https://api.quillbrook.example/v2
+    description: Production (enabled after go-live review)
+tags:
+  - name: accounts
+    description: Open, read and close deposit accounts held at the bank.
+  - name: deposits
+    description: Inbound funds and daily deposit positions.
+  - name: transfers
+    description: ACH and book transfers between accounts.
+  - name: statements
+    description: Monthly statements and tax forms.
+  - name: ledger
+    description: Read-only ledger entries straight from the core.
+  - name: webhooks
+    description: Event subscriptions and delivery logs.
+paths:
+  /accounts:
+    post:
+      tags: [accounts]
+      operationId: createAccount
+      summary: Open a deposit account
+      description: Runs CIP/KYC checks, then books the account on the core. Idempotent on Idempotency-Key.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/AccountRequest'}
+      responses:
+        '201': {description: Account opened, content: {application/json: {schema: {$ref: '#/components/schemas/Account'}}}}
+        '409': {description: Duplicate Idempotency-Key with a different body}
+        '422': {description: KYC needs review}
+  /accounts/{account_id}:
+    get:
+      tags: [accounts]
+      operationId: getAccount
+      summary: Get an account and its balances
+      parameters:
+        - $ref: '#/components/parameters/AccountId'
+      responses:
+        '200': {description: The account, content: {application/json: {schema: {$ref: '#/components/schemas/Account'}}}}
+        '404': {description: Not found}
+  /deposits/positions:
+    get:
+      tags: [deposits]
+      operationId: listDepositPositions
+      summary: Daily deposit positions by program
+      description: End-of-day balances the bank uses for reconciliation against partner-reported totals.
+      parameters:
+        - {name: date, in: query, required: true, schema: {type: string, format: date}}
+      responses:
+        '200': {description: Positions for the date}
+  /transfers:
+    post:
+      tags: [transfers]
+      operationId: createTransfer
+      summary: Send an ACH or book transfer
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/TransferRequest'}
+      responses:
+        '202': {description: Accepted for processing}
+        '422': {description: Limit or risk rule blocked the transfer}
+  /transfers/{transfer_id}:
+    get:
+      tags: [transfers]
+      operationId: getTransfer
+      summary: Get transfer status
+      parameters:
+        - {name: transfer_id, in: path, required: true, schema: {type: string}}
+      responses:
+        '200': {description: The transfer}
+  /statements:
+    get:
+      tags: [statements]
+      operationId: listStatements
+      summary: List statements for an account
+      parameters:
+        - {name: account_id, in: query, required: true, schema: {type: string}}
+      responses:
+        '200': {description: Statement list}
+  /ledger/entries:
+    get:
+      tags: [ledger]
+      operationId: listLedgerEntries
+      summary: List ledger entries from the core
+      parameters:
+        - {name: account_id, in: query, required: true, schema: {type: string}}
+        - {name: since, in: query, schema: {type: string, format: date-time}}
+      responses:
+        '200': {description: Ledger entries}
+  /webhooks/subscriptions:
+    post:
+      tags: [webhooks]
+      operationId: createWebhookSubscription
+      summary: Subscribe to events
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [url, events]
+              properties:
+                url: {type: string, format: uri}
+                events: {type: array, items: {type: string}}
+      responses:
+        '201': {description: Subscribed}
+components:
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: {type: string}
+      description: Unique per request. Retries with the same key return the original result.
+    AccountId:
+      name: account_id
+      in: path
+      required: true
+      schema: {type: string}
+  schemas:
+    AccountRequest:
+      type: object
+      required: [customer, product_code]
+      properties:
+        customer:
+          type: object
+          required: [first_name, last_name, dob, ssn_last4, address]
+          properties:
+            first_name: {type: string}
+            last_name: {type: string}
+            dob: {type: string, format: date}
+            ssn_last4: {type: string}
+            address: {type: object}
+        product_code: {type: string, examples: [DDA-STD, SAV-HY]}
+    Account:
+      type: object
+      properties:
+        id: {type: string}
+        status: {type: string, enum: [pending_kyc, open, frozen, closed]}
+        available_balance_usd: {type: number}
+        ledger_balance_usd: {type: number}
+    TransferRequest:
+      type: object
+      required: [from_account_id, amount_usd, rail]
+      properties:
+        from_account_id: {type: string}
+        to_account_id: {type: string}
+        amount_usd: {type: number}
+        rail: {type: string, enum: [ach, book]}
+x-webhook-events:
+  - {name: account.opened, description: KYC passed and the account is live on the core.}
+  - {name: account.kyc_review, description: KYC needs manual review before the account opens.}
+  - {name: transfer.settled, description: Funds settled on the core ledger.}
+  - {name: transfer.returned, description: An ACH return came back. Includes the return code.}
+  - {name: deposit.position_posted, description: End-of-day deposit position is ready for reconciliation.}
+x-error-codes:
+  - {code: kyc_review_required, http: 422, meaning: Identity checks need a human review.}
+  - {code: limit_exceeded, http: 422, meaning: Transfer exceeds the program or customer limit.}
+  - {code: idempotency_conflict, http: 409, meaning: Same Idempotency-Key reused with a different body.}
+  - {code: core_unavailable, http: 503, meaning: The banking core is in its nightly batch window. Retry with backoff.}
+x-go-live-checklist:
+  - Program agreement signed and Schedule B delegated functions confirmed
+  - BSA/AML procedures for delegated functions (CIP, OFAC screening, monitoring) approved by the Bank's BSA Officer
+  - Complaint and Regulation E error-claim procedures approved by Bank compliance
+  - Sandbox keys issued and the partner's first account opened in sandbox
+  - KYC review flow tested, including the account.kyc_review webhook
+  - Idempotency handled on every POST
+  - ACH return handling tested for R01, R02 and R03
+  - Webhook signature verification in place
+  - Customer-facing disclosures reviewed by bank compliance
+  - Deposit reconciliation tested against /deposits/positions for 5 business days
+  - Incident contacts and escalation path on file

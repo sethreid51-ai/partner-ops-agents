@@ -1,0 +1,110 @@
+{
+  "run_date": "2026-12-26",
+  "overall": "fail",
+  "systems": {
+    "system_of_record": "warn",
+    "ticketing": "warn",
+    "project_board": "warn",
+    "cross_system": "fail",
+    "agreements": "warn"
+  },
+  "issues": [
+    {
+      "system": "system_of_record",
+      "level": "ok",
+      "check": "reachable",
+      "detail": "0 ms"
+    },
+    {
+      "system": "ticketing",
+      "level": "ok",
+      "check": "reachable",
+      "detail": "240 ms"
+    },
+    {
+      "system": "project_board",
+      "level": "warn",
+      "check": "latency",
+      "detail": "610 ms (warn above 500 ms)"
+    },
+    {
+      "system": "project_board",
+      "level": "warn",
+      "check": "freshness",
+      "detail": "last sync 12 h ago"
+    },
+    {
+      "system": "system_of_record",
+      "level": "ok",
+      "check": "integrity",
+      "detail": "hash chain verified across 3 record(s)"
+    },
+    {
+      "system": "system_of_record",
+      "level": "warn",
+      "check": "pending review",
+      "detail": "OV-2026-12-26-larkspire waiting on human sign-off"
+    },
+    {
+      "system": "system_of_record",
+      "level": "warn",
+      "check": "pending review",
+      "detail": "OV-2026-12-26-tidelane waiting on human sign-off"
+    },
+    {
+      "system": "ticketing",
+      "level": "warn",
+      "check": "ticket SLA",
+      "detail": "2 ticket(s) past SLA: T-1042, T-1033"
+    },
+    {
+      "system": "project_board",
+      "level": "warn",
+      "check": "overdue item",
+      "detail": "M-201 Statements API v2 cutover was due 2026-12-20 (larkspire)"
+    },
+    {
+      "system": "project_board",
+      "level": "warn",
+      "check": "stuck item",
+      "detail": "M-203 Annual website disclosure review (tidelane)"
+    },
+    {
+      "system": "cross_system",
+      "level": "fail",
+      "check": "blocked remediation",
+      "detail": "tidelane is high risk and its board item M-203 (Annual website disclosure review) is stuck"
+    },
+    {
+      "system": "cross_system",
+      "level": "warn",
+      "check": "follow-up tracking",
+      "detail": "tidelane is high risk in the system of record but has no oversight-followup ticket"
+    },
+    {
+      "system": "agreements",
+      "level": "warn",
+      "check": "program agreement",
+      "detail": "tidelane: PA-2024-017 term ends in 64 days (2027-02-28)"
+    },
+    {
+      "system": "agreements",
+      "level": "warn",
+      "check": "program agreement",
+      "detail": "tidelane: PA-2024-017 annual review overdue (last 2025-12-10)"
+    },
+    {
+      "system": "agreements",
+      "level": "ok",
+      "check": "program agreement",
+      "detail": "larkspire: PA-2023-009 in term through 2028-06-14, review current"
+    },
+    {
+      "system": "agreements",
+      "level": "ok",
+      "check": "program agreement",
+      "detail": "bramblework: PA-2025-004 in term through 2028-03-31, review current"
+    }
+  ],
+  "headline": "11 item(s) need attention (1 failing). Start with: tidelane is high risk and its board item M-203 (Annual website disclosure review) is stuck."
+}

@@ -1,0 +1,349 @@
+{
+  "record_id": "OV-2026-12-26-larkspire",
+  "partner_id": "larkspire",
+  "partner_name": "Larkspire Savings",
+  "partner_tier": "1",
+  "run_date": "2026-12-26",
+  "risk": {
+    "score": 94,
+    "rating": "High",
+    "requires_human_review": true,
+    "drivers": [
+      "website: Advertised rate differs from approved rate sheet (high)",
+      "sla: Availability below SLA (high)",
+      "sla: API latency above target (medium)",
+      "sla: Slow incident acknowledgement (medium)",
+      "tickets: Open high-priority incident (high)",
+      "deposits: Amount mismatch (high)",
+      "deposits: Partner-reported deposit not on ledger (high)",
+      "deposits: Ledger entry the partner did not report (medium)",
+      "bsa_aml: Monitoring alert past 30 days (critical)",
+      "bsa_aml: Unusual activity not referred to the Bank (high)"
+    ]
+  },
+  "status": "pending_review",
+  "supersedes": null,
+  "summary": "Larkspire Savings is high risk (94/100): monitoring alert past 30 days (bsa/aml); advertised rate differs from approved rate sheet (website); availability below SLA (sla). Needs a human sign-off before close.",
+  "findings": [
+    {
+      "partner_id": "larkspire",
+      "area": "website",
+      "severity": "high",
+      "title": "Advertised rate differs from approved rate sheet",
+      "detail": "Page advertises 4.10% APY; approved rate sheet says 4.00%.",
+      "evidence_id": "EV-website-larkspire-01",
+      "obligations": [
+        {
+          "clause": "3.4",
+          "title": "Rates and fees",
+          "group": "Compliance",
+          "regs": [
+            "Regulation DD (12 CFR Part 1030)"
+          ]
+        }
+      ]
+    },
+    {
+      "partner_id": "larkspire",
+      "area": "sla",
+      "severity": "high",
+      "title": "Availability below SLA",
+      "detail": "99.71% vs 99.9% target (about 82 minutes over allowance).",
+      "evidence_id": "EV-sla-larkspire-01",
+      "obligations": [
+        {
+          "clause": "6.1",
+          "title": "Service levels",
+          "group": "Operations",
+          "regs": [
+            "Interagency Guidance on Third-Party Relationships: Risk Management (2023)"
+          ]
+        }
+      ]
+    },
+    {
+      "partner_id": "larkspire",
+      "area": "sla",
+      "severity": "medium",
+      "title": "API latency above target",
+      "detail": "p95 1130 ms vs 800 ms target.",
+      "evidence_id": "EV-sla-larkspire-01",
+      "obligations": [
+        {
+          "clause": "6.1",
+          "title": "Service levels",
+          "group": "Operations",
+          "regs": [
+            "Interagency Guidance on Third-Party Relationships: Risk Management (2023)"
+          ]
+        }
+      ]
+    },
+    {
+      "partner_id": "larkspire",
+      "area": "sla",
+      "severity": "medium",
+      "title": "Slow incident acknowledgement",
+      "detail": "Slowest Sev1/Sev2 acknowledgement took 55 min vs 30 min target.",
+      "evidence_id": "EV-sla-larkspire-01",
+      "obligations": [
+        {
+          "clause": "6.1",
+          "title": "Service levels",
+          "group": "Operations",
+          "regs": [
+            "Interagency Guidance on Third-Party Relationships: Risk Management (2023)"
+          ]
+        }
+      ]
+    },
+    {
+      "partner_id": "larkspire",
+      "area": "tickets",
+      "severity": "high",
+      "title": "Open high-priority incident",
+      "detail": "T-1033 open 7 days: Interest accrual job failed for 118 accounts",
+      "evidence_id": "EV-tickets-larkspire-01",
+      "obligations": [
+        {
+          "clause": "6.1",
+          "title": "Service levels",
+          "group": "Operations",
+          "regs": [
+            "Interagency Guidance on Third-Party Relationships: Risk Management (2023)"
+          ]
+        }
+      ]
+    },
+    {
+      "partner_id": "larkspire",
+      "area": "deposits",
+      "severity": "high",
+      "title": "Amount mismatch",
+      "detail": "1 transaction(s) booked at a different amount: KS-55211 Net variance $1920.00.",
+      "evidence_id": "EV-deposits-larkspire-01",
+      "obligations": [
+        {
+          "clause": "6.3",
+          "title": "Daily reconciliation",
+          "group": "Operations",
+          "regs": [
+            "Interagency Guidance on Third-Party Relationships: Risk Management (2023)",
+            "31 CFR 1010.430"
+          ]
+        }
+      ]
+    },
+    {
+      "partner_id": "larkspire",
+      "area": "deposits",
+      "severity": "high",
+      "title": "Partner-reported deposit not on ledger",
+      "detail": "KS-55213",
+      "evidence_id": "EV-deposits-larkspire-01",
+      "obligations": [
+        {
+          "clause": "6.3",
+          "title": "Daily reconciliation",
+          "group": "Operations",
+          "regs": [
+            "Interagency Guidance on Third-Party Relationships: Risk Management (2023)",
+            "31 CFR 1010.430"
+          ]
+        }
+      ]
+    },
+    {
+      "partner_id": "larkspire",
+      "area": "deposits",
+      "severity": "medium",
+      "title": "Ledger entry the partner did not report",
+      "detail": "KS-55299",
+      "evidence_id": "EV-deposits-larkspire-01",
+      "obligations": [
+        {
+          "clause": "6.3",
+          "title": "Daily reconciliation",
+          "group": "Operations",
+          "regs": [
+            "Interagency Guidance on Third-Party Relationships: Risk Management (2023)",
+            "31 CFR 1010.430"
+          ]
+        },
+        {
+          "clause": "8.4",
+          "title": "Recordkeeping",
+          "group": "Legal",
+          "regs": [
+            "31 CFR 1010.430"
+          ]
+        }
+      ]
+    },
+    {
+      "partner_id": "larkspire",
+      "area": "bsa_aml",
+      "severity": "critical",
+      "title": "Monitoring alert past 30 days",
+      "detail": "TM-5501 open 36 days. The Bank's SAR clock may already be running.",
+      "evidence_id": "EV-bsa_aml-larkspire-01",
+      "obligations": [
+        {
+          "clause": "4.4",
+          "title": "Transaction monitoring and referrals",
+          "group": "BSA/AML",
+          "regs": [
+            "31 CFR 1020.320"
+          ]
+        }
+      ]
+    },
+    {
+      "partner_id": "larkspire",
+      "area": "bsa_aml",
+      "severity": "high",
+      "title": "Unusual activity not referred to the Bank",
+      "detail": "TM-5501 not referred after 25 business days (limit 5).",
+      "evidence_id": "EV-bsa_aml-larkspire-01",
+      "obligations": [
+        {
+          "clause": "4.4",
+          "title": "Transaction monitoring and referrals",
+          "group": "BSA/AML",
+          "regs": [
+            "31 CFR 1020.320"
+          ]
+        },
+        {
+          "clause": "4.1",
+          "title": "BSA/AML program and BSA officer",
+          "group": "BSA/AML",
+          "regs": [
+            "Bank Secrecy Act (31 U.S.C. 5311 et seq.)"
+          ]
+        }
+      ]
+    }
+  ],
+  "follow_ups": [
+    {
+      "action": "Have the partner correct the advertised APY to the approved rate sheet (Agreement 3.4)",
+      "owner_role": "compliance",
+      "due_in_days": 1,
+      "evidence_ids": [
+        "EV-website-larkspire-01"
+      ]
+    },
+    {
+      "action": "Request an RCA and a remediation plan; assess SLA credits (Agreement 6.1)",
+      "owner_role": "partner_manager",
+      "due_in_days": 5,
+      "evidence_ids": [
+        "EV-sla-larkspire-01"
+      ]
+    },
+    {
+      "action": "Open a performance review with partner engineering (Agreement 6.1)",
+      "owner_role": "engineering",
+      "due_in_days": 10,
+      "evidence_ids": [
+        "EV-sla-larkspire-01"
+      ]
+    },
+    {
+      "action": "Re-confirm the partner's on-call path and escalation contacts (Agreement 6.1)",
+      "owner_role": "partner_manager",
+      "due_in_days": 5,
+      "evidence_ids": [
+        "EV-sla-larkspire-01"
+      ]
+    },
+    {
+      "action": "Get an ETA and customer impact count from the partner (Agreement 6.1)",
+      "owner_role": "operations",
+      "due_in_days": 1,
+      "evidence_ids": [
+        "EV-tickets-larkspire-01"
+      ]
+    },
+    {
+      "action": "Investigate the break with the partner and post a correcting entry if needed (Agreement 6.3)",
+      "owner_role": "finance",
+      "due_in_days": 1,
+      "evidence_ids": [
+        "EV-deposits-larkspire-01"
+      ]
+    },
+    {
+      "action": "Trace the missing deposit through settlement (Agreement 6.3)",
+      "owner_role": "operations",
+      "due_in_days": 1,
+      "evidence_ids": [
+        "EV-deposits-larkspire-01"
+      ]
+    },
+    {
+      "action": "Confirm the entry with the partner's ledger team (Agreement 6.3, 8.4)",
+      "owner_role": "finance",
+      "due_in_days": 2,
+      "evidence_ids": [
+        "EV-deposits-larkspire-01"
+      ]
+    },
+    {
+      "action": "Escalate the aged alert to the BSA Officer for a SAR decision (Agreement 4.4)",
+      "owner_role": "bsa_officer",
+      "due_in_days": 1,
+      "evidence_ids": [
+        "EV-bsa_aml-larkspire-01"
+      ]
+    },
+    {
+      "action": "Get the referral from the partner and log the detection date (Agreement 4.4, 4.1)",
+      "owner_role": "bsa_officer",
+      "due_in_days": 1,
+      "evidence_ids": [
+        "EV-bsa_aml-larkspire-01"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EV-website-larkspire-01",
+      "source": "website",
+      "summary": "Reviewed https://larkspire.example",
+      "digest": "1d4e8e7dab14"
+    },
+    {
+      "id": "EV-sla-larkspire-01",
+      "source": "sla",
+      "summary": "SLA metrics for 2026-12",
+      "digest": "c2e6d7f2058e"
+    },
+    {
+      "id": "EV-tickets-larkspire-01",
+      "source": "tickets",
+      "summary": "1 open ticket(s)",
+      "digest": "31f6ddb2bbc7"
+    },
+    {
+      "id": "EV-deposits-larkspire-01",
+      "source": "deposits",
+      "summary": "Reconciled 4 partner vs 4 bank entries",
+      "digest": "b23d171564d1"
+    },
+    {
+      "id": "EV-bsa_aml-larkspire-01",
+      "source": "bsa_aml",
+      "summary": "2 open BSA/AML item(s)",
+      "digest": "d6b43865a6d3"
+    }
+  ],
+  "written_by": "scripted planner (offline demo)",
+  "agreement": {
+    "agreement_id": "PA-2023-009",
+    "term_ends": "2026-06-14",
+    "renewed_through": "2028-06-14"
+  },
+  "hash": "d4e49d4c01a78647d74befdeaf94beadd94d10f818d8bd36cacd8b0e381200d1"
+}

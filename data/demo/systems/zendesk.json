@@ -1,0 +1,3 @@
+{"system": "ticketing", "vendor_style": "zendesk", "reachable": true, "latency_ms": 240, "last_sync": "2026-12-26T06:02:00Z",
+ "open_tickets": 4, "breached_sla_tickets": ["T-1042", "T-1033"],
+ "tags_index": {"oversight-followup": ["T-1033"]}}

@@ -1,0 +1,37 @@
+# Daily run: oversight -> systems health -> knowledge base -> partner site.
+# Uses Claude when the ANTHROPIC_API_KEY secret is set, otherwise the offline planner.
+name: Daily oversight
+on:
+  schedule:
+    - cron: "15 11 * * 1-5"   # 6:15am US Eastern, weekdays
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -e .
+      - name: Oversight run
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: partnerops oversight run
+      - name: Systems health check
+        run: partnerops health run --fail-on-red || echo "::warning::Systems health is red, see the digest"
+      - name: Knowledge base and partner site
+        run: |
+          partnerops kb harvest
+          partnerops sites build
+      - name: Verify the oversight log
+        run: partnerops oversight verify
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oversight-${{ github.run_id }}
+          path: out/
+          retention-days: 30

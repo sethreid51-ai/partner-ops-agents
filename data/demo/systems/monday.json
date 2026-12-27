@@ -1,0 +1,6 @@
+{"system": "project_board", "vendor_style": "monday", "reachable": true, "latency_ms": 610, "last_sync": "2026-12-25T23:40:00Z",
+ "boards": [{"name": "Partner implementations", "items": [
+   {"id": "M-201", "partner_id": "larkspire", "name": "Statements API v2 cutover", "status": "Working on it", "due": "2026-12-20", "owner": "PM"},
+   {"id": "M-202", "partner_id": "bramblework", "name": "Ledger webhook go-live", "status": "Done", "due": "2026-12-18", "owner": "PM"},
+   {"id": "M-203", "partner_id": "tidelane", "name": "Annual website disclosure review", "status": "Stuck", "due": "2026-12-15", "owner": "Compliance"}
+ ]}]}

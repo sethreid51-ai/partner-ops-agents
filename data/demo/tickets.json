@@ -1,0 +1,7 @@
+{"as_of": "2026-12-26", "tickets": [
+ {"id": "T-1042", "partner_id": "tidelane", "type": "complaint", "priority": "high", "status": "open", "opened": "2026-12-17", "subject": "Customer says transfer was reversed without notice"},
+ {"id": "T-1051", "partner_id": "tidelane", "type": "question", "priority": "low", "status": "open", "opened": "2026-12-23", "subject": "How do I update my address?"},
+ {"id": "T-1033", "partner_id": "larkspire", "type": "incident", "priority": "urgent", "status": "open", "opened": "2026-12-19", "subject": "Interest accrual job failed for 118 accounts"},
+ {"id": "T-1047", "partner_id": "larkspire", "type": "question", "priority": "normal", "status": "solved", "opened": "2026-12-20", "subject": "Statement download error"},
+ {"id": "T-1055", "partner_id": "bramblework", "type": "question", "priority": "low", "status": "open", "opened": "2026-12-24", "subject": "Payroll calendar for holidays"}
+]}

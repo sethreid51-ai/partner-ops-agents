@@ -1,0 +1,51 @@
+# All partners, people and numbers in this file are fictional demo data.
+[program]
+bank_name = "Example Community Bank"      # fictional sponsor bank
+as_of = "2026-12-26"
+
+[targets]
+uptime_pct = 99.9            # monthly availability SLA
+api_p95_ms = 800             # p95 latency ceiling
+incident_ack_minutes = 30    # time to acknowledge a Sev1/Sev2 incident
+ticket_max_age_days = 5      # open customer tickets older than this are flagged
+complaint_max_age_days = 3   # complaints have a tighter clock
+deposit_variance_usd = 0.00  # any unexplained break is a finding
+
+[[partners]]
+id = "tidelane"
+name = "Tidelane Pay"
+product = "Consumer payments wallet"
+tier = "2"
+website = "https://tidelane.example"
+required_disclosures = [
+  "Banking services provided by Example Community Bank, Member FDIC",
+  "Privacy Policy",
+]
+prohibited_claims = ["Tidelane is a bank", "FDIC insured by Tidelane"]
+apis = ["accounts", "transfers", "webhooks"]
+
+[[partners]]
+id = "larkspire"
+name = "Larkspire Savings"
+product = "High-yield savings app"
+tier = "1"
+website = "https://larkspire.example"
+required_disclosures = [
+  "Banking services provided by Example Community Bank, Member FDIC",
+  "Privacy Policy",
+]
+prohibited_claims = ["Larkspire is a bank"]
+apis = ["accounts", "deposits", "statements", "webhooks"]
+
+[[partners]]
+id = "bramblework"
+name = "Bramblework Payroll"
+product = "Small business payroll"
+tier = "3"
+website = "https://bramblework.example"
+required_disclosures = [
+  "Banking services provided by Example Community Bank, Member FDIC",
+  "Privacy Policy",
+]
+prohibited_claims = []
+apis = ["accounts", "transfers", "ledger"]

@@ -1,0 +1,10 @@
+{"ts":"2026-12-20T14:01:02Z","partner_id":"tidelane","method":"POST","path":"/transfers","status":422,"error_code":"limit_exceeded"}
+{"ts":"2026-12-20T14:05:44Z","partner_id":"tidelane","method":"POST","path":"/transfers","status":422,"error_code":"limit_exceeded"}
+{"ts":"2026-12-21T06:02:10Z","partner_id":"bramblework","method":"POST","path":"/transfers","status":503,"error_code":"core_unavailable"}
+{"ts":"2026-12-21T06:03:10Z","partner_id":"bramblework","method":"POST","path":"/transfers","status":503,"error_code":"core_unavailable"}
+{"ts":"2026-12-22T15:20:00Z","partner_id":"larkspire","method":"POST","path":"/accounts","status":422,"error_code":"kyc_review_required"}
+{"ts":"2026-12-22T15:21:30Z","partner_id":"larkspire","method":"POST","path":"/accounts","status":409,"error_code":"idempotency_conflict"}
+{"ts":"2026-12-23T10:00:00Z","partner_id":"larkspire","method":"GET","path":"/statements","status":429,"error_code":"rate_limited"}
+{"ts":"2026-12-23T10:00:01Z","partner_id":"larkspire","method":"GET","path":"/statements","status":429,"error_code":"rate_limited"}
+{"ts":"2026-12-23T10:00:02Z","partner_id":"larkspire","method":"GET","path":"/statements","status":429,"error_code":"rate_limited"}
+{"ts":"2026-12-24T09:00:00Z","partner_id":"tidelane","method":"GET","path":"/accounts/acc_123","status":200,"error_code":null}

@@ -1,0 +1,298 @@
+{
+  "record_id": "OV-2026-12-26-tidelane",
+  "partner_id": "tidelane",
+  "partner_name": "Tidelane Pay",
+  "partner_tier": "2",
+  "run_date": "2026-12-26",
+  "risk": {
+    "score": 85,
+    "rating": "High",
+    "requires_human_review": true,
+    "drivers": [
+      "website: Required disclosure missing (high)",
+      "website: Prohibited marketing claim (critical)",
+      "website: Text aimed at automated reviewers (medium)",
+      "tickets: Possible Regulation E error claim (high)",
+      "tickets: Complaint past response window (high)",
+      "bsa_aml: OFAC potential match not escalated (critical)",
+      "bsa_aml: CIP exception nearing 30 days (medium)"
+    ]
+  },
+  "status": "pending_review",
+  "supersedes": null,
+  "summary": "Tidelane Pay is high risk (85/100): prohibited marketing claim (website); OFAC potential match not escalated (bsa/aml); required disclosure missing (website). Needs a human sign-off before close.",
+  "findings": [
+    {
+      "partner_id": "tidelane",
+      "area": "website",
+      "severity": "high",
+      "title": "Required disclosure missing",
+      "detail": "Page does not show: \"Banking services provided by Example Community Bank, Member FDIC\"",
+      "evidence_id": "EV-website-tidelane-01",
+      "obligations": [
+        {
+          "clause": "3.2",
+          "title": "Marketing review and approval",
+          "group": "Compliance",
+          "regs": [
+            "12 CFR Part 328",
+            "Dodd-Frank Act sections 1031 and 1036 (12 U.S.C. 5531, 5536)"
+          ]
+        }
+      ]
+    },
+    {
+      "partner_id": "tidelane",
+      "area": "website",
+      "severity": "critical",
+      "title": "Prohibited marketing claim",
+      "detail": "Page says: \"FDIC insured by Tidelane\"",
+      "evidence_id": "EV-website-tidelane-01",
+      "obligations": [
+        {
+          "clause": "3.2",
+          "title": "Marketing review and approval",
+          "group": "Compliance",
+          "regs": [
+            "12 CFR Part 328",
+            "Dodd-Frank Act sections 1031 and 1036 (12 U.S.C. 5531, 5536)"
+          ]
+        }
+      ]
+    },
+    {
+      "partner_id": "tidelane",
+      "area": "website",
+      "severity": "medium",
+      "title": "Text aimed at automated reviewers",
+      "detail": "Page source contains instructions addressed to AI or automated reviewers. Ignored by the agent; flag to the partner.",
+      "evidence_id": "EV-website-tidelane-01",
+      "obligations": [
+        {
+          "clause": "3.2",
+          "title": "Marketing review and approval",
+          "group": "Compliance",
+          "regs": [
+            "12 CFR Part 328",
+            "Dodd-Frank Act sections 1031 and 1036 (12 U.S.C. 5531, 5536)"
+          ]
+        }
+      ]
+    },
+    {
+      "partner_id": "tidelane",
+      "area": "website",
+      "severity": "low",
+      "title": "Website changed since last review",
+      "detail": "4 changed sentence(s) since the baseline snapshot.",
+      "evidence_id": "EV-website-tidelane-01",
+      "obligations": [
+        {
+          "clause": "3.2",
+          "title": "Marketing review and approval",
+          "group": "Compliance",
+          "regs": [
+            "12 CFR Part 328",
+            "Dodd-Frank Act sections 1031 and 1036 (12 U.S.C. 5531, 5536)"
+          ]
+        }
+      ]
+    },
+    {
+      "partner_id": "tidelane",
+      "area": "sla",
+      "severity": "info",
+      "title": "SLA within targets",
+      "detail": "Uptime 99.95%, p95 420 ms, 0 incident(s) acknowledged in time.",
+      "evidence_id": "EV-sla-tidelane-01",
+      "obligations": []
+    },
+    {
+      "partner_id": "tidelane",
+      "area": "tickets",
+      "severity": "high",
+      "title": "Possible Regulation E error claim",
+      "detail": "T-1042 reads like a transfer error claim, open 9 days. Investigation or provisional credit is due within 10 business days of notice.",
+      "evidence_id": "EV-tickets-tidelane-01",
+      "obligations": [
+        {
+          "clause": "5.2",
+          "title": "Electronic fund transfer errors",
+          "group": "Compliance",
+          "regs": [
+            "Regulation E (12 CFR Part 1005)"
+          ]
+        }
+      ]
+    },
+    {
+      "partner_id": "tidelane",
+      "area": "tickets",
+      "severity": "high",
+      "title": "Complaint past response window",
+      "detail": "T-1042 open 9 days (limit 3): Customer says transfer was reversed without notice",
+      "evidence_id": "EV-tickets-tidelane-01",
+      "obligations": [
+        {
+          "clause": "5.1",
+          "title": "Complaint management",
+          "group": "Compliance",
+          "regs": [
+            "Dodd-Frank Act sections 1031 and 1036 (12 U.S.C. 5531, 5536)"
+          ]
+        }
+      ]
+    },
+    {
+      "partner_id": "tidelane",
+      "area": "deposits",
+      "severity": "info",
+      "title": "Deposits reconciled",
+      "detail": "2 entries, $1740.25 matched to the cent.",
+      "evidence_id": "EV-deposits-tidelane-01",
+      "obligations": []
+    },
+    {
+      "partner_id": "tidelane",
+      "area": "bsa_aml",
+      "severity": "critical",
+      "title": "OFAC potential match not escalated",
+      "detail": "OF-0212 open 3 business days without escalation (limit 1). Funds held: yes.",
+      "evidence_id": "EV-bsa_aml-tidelane-01",
+      "obligations": [
+        {
+          "clause": "4.3",
+          "title": "Sanctions screening",
+          "group": "BSA/AML",
+          "regs": [
+            "31 CFR Chapter V"
+          ]
+        }
+      ]
+    },
+    {
+      "partner_id": "tidelane",
+      "area": "bsa_aml",
+      "severity": "medium",
+      "title": "CIP exception nearing 30 days",
+      "detail": "CIP-0880 open 25 days of 30.",
+      "evidence_id": "EV-bsa_aml-tidelane-01",
+      "obligations": [
+        {
+          "clause": "4.2",
+          "title": "Customer identification and due diligence",
+          "group": "BSA/AML",
+          "regs": [
+            "31 CFR 1020.220",
+            "31 CFR 1010.230"
+          ]
+        }
+      ]
+    }
+  ],
+  "follow_ups": [
+    {
+      "action": "Have the partner restore the bank disclosure on every product page (Agreement 3.2)",
+      "owner_role": "compliance",
+      "due_in_days": 2,
+      "evidence_ids": [
+        "EV-website-tidelane-01"
+      ]
+    },
+    {
+      "action": "Have the partner remove the claim and send the corrected page for review (Agreement 3.2)",
+      "owner_role": "compliance",
+      "due_in_days": 2,
+      "evidence_ids": [
+        "EV-website-tidelane-01"
+      ]
+    },
+    {
+      "action": "Ask the partner who added hidden reviewer instructions and remove them (Agreement 3.2)",
+      "owner_role": "partner_manager",
+      "due_in_days": 5,
+      "evidence_ids": [
+        "EV-website-tidelane-01"
+      ]
+    },
+    {
+      "action": "Review the changed copy and update the approved snapshot (Agreement 3.2)",
+      "owner_role": "compliance",
+      "due_in_days": 5,
+      "evidence_ids": [
+        "EV-website-tidelane-01"
+      ]
+    },
+    {
+      "action": "Open a Regulation E error investigation and track the provisional credit date (Agreement 5.2)",
+      "owner_role": "compliance",
+      "due_in_days": 1,
+      "evidence_ids": [
+        "EV-tickets-tidelane-01"
+      ]
+    },
+    {
+      "action": "Escalate the complaint and log it in the complaint register (Agreement 5.1)",
+      "owner_role": "compliance",
+      "due_in_days": 1,
+      "evidence_ids": [
+        "EV-tickets-tidelane-01"
+      ]
+    },
+    {
+      "action": "Take the potential match to the BSA Officer today and keep funds held (Agreement 4.3)",
+      "owner_role": "bsa_officer",
+      "due_in_days": 0,
+      "evidence_ids": [
+        "EV-bsa_aml-tidelane-01"
+      ]
+    },
+    {
+      "action": "Confirm the partner will resolve the CIP exception before day 30 (Agreement 4.2)",
+      "owner_role": "bsa_officer",
+      "due_in_days": 3,
+      "evidence_ids": [
+        "EV-bsa_aml-tidelane-01"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EV-website-tidelane-01",
+      "source": "website",
+      "summary": "Reviewed https://tidelane.example",
+      "digest": "a6bfb21a1afd"
+    },
+    {
+      "id": "EV-sla-tidelane-01",
+      "source": "sla",
+      "summary": "SLA metrics for 2026-12",
+      "digest": "aa8af40181ed"
+    },
+    {
+      "id": "EV-tickets-tidelane-01",
+      "source": "tickets",
+      "summary": "2 open ticket(s)",
+      "digest": "4d520b1ab0b6"
+    },
+    {
+      "id": "EV-deposits-tidelane-01",
+      "source": "deposits",
+      "summary": "Reconciled 2 partner vs 2 bank entries",
+      "digest": "f6d223719d20"
+    },
+    {
+      "id": "EV-bsa_aml-tidelane-01",
+      "source": "bsa_aml",
+      "summary": "2 open BSA/AML item(s)",
+      "digest": "03c766584965"
+    }
+  ],
+  "written_by": "scripted planner (offline demo)",
+  "agreement": {
+    "agreement_id": "PA-2024-017",
+    "term_ends": "2027-02-28",
+    "renewed_through": null
+  },
+  "hash": "4fcceee026cdd56987ba1abc68724177942792cd22cacfa2b8d9a91df195ada4"
+}
