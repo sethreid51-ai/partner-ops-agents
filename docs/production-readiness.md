@@ -15,6 +15,8 @@ This repo is a working reference build with fictional data. Here is what it woul
 | BSA/AML owned by the BSA Officer, SAR confidentiality enforced | Matches how BSA/AML decisions are made and protected. |
 | Append-only, hash-chained records with human sign-off | Nothing is edited after the fact, and high risk never closes without a named person. |
 | Mock and live adapters behind one interface | Swapping fixtures for real systems doesn't touch the checks. |
+| Agent SDK hooks that fail closed | Tool allowlists, sensitive-data screening and the audit trail live in code the model can't override, and a broken hook blocks the action instead of skipping the check. |
+| Per-run spend cap | A runaway run stops at a set dollar amount instead of surprising finance. |
 
 ## What a bank would add
 

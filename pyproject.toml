@@ -18,6 +18,7 @@ Repository = "https://github.com/sethreid51-ai/partner-ops-agents"
 
 [project.optional-dependencies]
 databricks = ["databricks-sql-connector>=3"]
+agent-sdk = ["claude-agent-sdk>=0.2.190"]
 dev = ["pytest>=8", "ruff>=0.6"]
 
 [project.scripts]

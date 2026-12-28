@@ -19,7 +19,7 @@ def _program(args):
 
 
 def _use_claude(choice: str) -> bool:
-    if choice == "claude":
+    if choice in ("claude", "agent-sdk"):
         return True
     if choice == "scripted":
         return False
@@ -34,7 +34,11 @@ def cmd_oversight_run(args) -> int:
     log = OversightLog(args.db)
     source = deposits.DatabricksDepositSource() if args.deposits_source == "databricks" else None
     session = agent.Session(program, log, args.date or program.as_of, live_web=args.live_web, deposit_source=source)
-    if _use_claude(args.planner):
+    if args.planner == "agent-sdk":
+        from .oversight import sdk_agent
+
+        closing = sdk_agent.run_agent_sdk(session)
+    elif _use_claude(args.planner):
         closing = agent.run_claude(session)
         missing = [p.id for p in program.partners if p.id not in session.records]
         if missing:
@@ -147,8 +151,9 @@ def build_parser() -> argparse.ArgumentParser:
         c.add_argument("--out", default=d("out"), help="output directory")
         c.add_argument("--spec", default=d(str(DEFAULT_SPEC)), help="OpenAPI spec for the partner site and FAQ")
         c.add_argument("--date", default=d(None), help="run date, YYYY-MM-DD (default: program as_of)")
-        c.add_argument("--planner", choices=["auto", "claude", "scripted"], default=d("auto"),
-                       help="auto uses Claude when credentials are set, else the offline planner")
+        c.add_argument("--planner", choices=["auto", "claude", "agent-sdk", "scripted"], default=d("auto"),
+                       help="auto uses Claude when credentials are set, else the offline planner; "
+                            "agent-sdk runs oversight on the Claude Agent SDK with hooks and subagents")
         return c
 
     p = argparse.ArgumentParser(prog="partnerops", description=__doc__, parents=[common(True)])

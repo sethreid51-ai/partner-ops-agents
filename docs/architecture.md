@@ -94,6 +94,7 @@ sequenceDiagram
 | High risk means `pending_review` | Nothing high risk closes without a named human. |
 | Website text is quoted data | One demo partner hides instructions for AI reviewers in its page. The agent reports it as a finding. |
 | Manual tool loop, strict tool schemas | Every call passes through one dispatch point for logging and permission checks. |
+| Agent SDK planner with hooks | The same dispatch point, served over in-process MCP, with permissions, record screening and the audit chain enforced by SDK hooks that fail closed. One subagent per partner keeps reviews independent. |
 | Offline scripted planner | The whole pipeline runs in CI and on a laptop with no API key, through the same tools and guardrails. |
 | Findings map to agreement clauses and rules | Oversight is only as good as the obligation behind it. The compliance layer is data (YAML), so legal or compliance can update a clause without touching code. |
 | BSA/AML stays internal | BSA evidence is marked confidential, BSA follow-ups must be owned by the BSA Officer, and the harvester drops anything that reveals a SAR or an alert id. |

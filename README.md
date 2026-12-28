@@ -52,6 +52,27 @@ partnerops sites build --planner claude     # Claude writes each partner's imple
 
 The default model is Claude Opus 5.6 (`PARTNEROPS_MODEL` to change it, `PARTNEROPS_EFFORT` for effort). Opus 5.6 needs 30-day data retention on your API org; under zero data retention, set `PARTNEROPS_MODEL=claude-opus-5-5`. Requests opt in to server-side refusal fallbacks.
 
+### Run it on the Claude Agent SDK
+
+```bash
+pip install -e ".[agent-sdk]"
+export ANTHROPIC_API_KEY=...          # the Agent SDK signs in with an API key
+partnerops oversight run --planner agent-sdk
+```
+
+The third planner runs the same oversight pass on the [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview), with the controls moved out of the prompt and into code ([`sdk_agent.py`](src/partnerops/oversight/sdk_agent.py)):
+
+| Control | How it's enforced |
+|---|---|
+| Only oversight tools | The checks, `score_risk` and the record write are served from an in-process MCP server. Claude gets no shell, file or web tools. |
+| Deny by default | `permission_mode="dontAsk"` plus a PreToolUse hook that denies anything off the allowlist. The hook uses `on_failure="block"`, so a crashed hook blocks the call. |
+| No sensitive data in records | The same hook rejects a record write with anything shaped like an SSN, account or routing number, and allows one record per partner per run. |
+| Partner text is data | A PostToolUse hook reminds the model, as it reads a page with planted instructions, not to follow them. |
+| Independent reviews | An orchestrator hands each partner to a `partner-reviewer` subagent, all in parallel. |
+| Audit and cost | Every call is logged with input and output digests in a hash chain, and `PARTNEROPS_MAX_BUDGET_USD` (default $3) caps spend per run. |
+
+All of it except the live call is tested offline: an SDK rehearsal drives the real MCP handlers through the real hooks and must match the scripted planner's risk ratings ([`tests/test_sdk_agent.py`](tests/test_sdk_agent.py)).
+
 ## What a run produces
 
 `examples/` holds the committed output of `partnerops demo`. A record, trimmed:
@@ -142,7 +163,7 @@ To browse the sample partner site in a browser, turn on GitHub Pages (Source: Gi
 ```
 src/partnerops/
   compliance/  agreements.py (program agreements, Schedule B, clause and rule mapping)
-  oversight/   agent.py (planners, tools, guardrails) · checks/ (website, sla, tickets, deposits, bsa_aml) · risk.py · record.py
+  oversight/   agent.py (planners, tools, guardrails) · sdk_agent.py (Agent SDK planner: MCP tools, hooks, subagents) · checks/ (website, sla, tickets, deposits, bsa_aml) · risk.py · record.py
   health/      connectors.py (mock + live adapters) · checks.py · digest.py
   harvester/   sources.py (tickets, docs, API logs, spec) · kb.py (redact, merge, BM25) · harvest.py
   sites/       generator.py (OpenAPI -> static site)
@@ -151,13 +172,13 @@ src/partnerops/
   evidence.py  evidence ledger
 data/demo/     fictional partners, program agreements, BSA/AML queue, websites, SLA metrics, tickets, deposits, systems, knowledge sources
 specs/         Quillbrook Core API (fictional OpenAPI 3.1 spec)
-tests/         46 tests, including a fake Claude that submits a bad record and has to fix it
+tests/         62 tests, including Agent SDK hook tests and a fake Claude that submits a bad record and has to fix it
 examples/      committed output of `partnerops demo`
 ```
 
 ## What this shows
 
-- **Agent design for regulated work:** a clear split between what code decides (detection, scoring, validation) and what the model does (planning, reading, writing), with an auditable trail.
+- **Agent design for regulated work:** a clear split between what code decides (detection, scoring, validation) and what the model does (planning, reading, writing), with an auditable trail. The Agent SDK planner enforces the same split with hooks that fail closed.
 - **Program operations know-how:** program agreements and delegated functions, BSA/AML timelines, marketing and disclosure review, Regulation E and complaint handling, SLA management, daily deposit reconciliation, partner onboarding and go-live certification, turned into working software.
 - **Systems thinking:** four tools that feed each other. Oversight writes the system of record, health checks read it against the ticketing tool and board, the harvester feeds the partner site.
 - **Engineering hygiene:** typed Python, tests for every guardrail, CI on three Python versions, offline reproducibility, MIT license.
